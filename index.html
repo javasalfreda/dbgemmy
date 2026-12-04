@@ -4,86 +4,165 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DBGemmy - Generator Database Dummy</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 4h16l6 8-14 17L2 12z' fill='%230E7A68'/%3E%3Cpath d='M2 12h28M8 4l4 8 4-8 4 8 4-8M12 12l4 17 4-17' fill='none' stroke='%23E3F2EE' stroke-width='1.4'/%3E%3C/svg%3E">
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>DBGemmy - Generator Database Dummy 🤖</h1>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-gem" viewBox="0 0 32 32"><path d="M8 4h16l6 8-14 17L2 12z" fill="currentColor"/><path d="M2 12h28M8 4l4 8 4-8 4 8 4-8M12 12l4 17 4-17" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+        <symbol id="i-key" viewBox="0 0 20 20"><circle cx="6.5" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 10h8M15 10v3M17.5 10v2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-link" viewBox="0 0 20 20"><path d="M8.5 11.5l3-3M7 9.5l-1.8 1.8a2.8 2.8 0 0 0 4 4L11 13.5M13 10.5l1.8-1.8a2.8 2.8 0 0 0-4-4L9 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 20 20"><path d="M10 2.5l1.6 4.6 4.9 1.4-4.9 1.4L10 14.5l-1.6-4.6L3.5 8.5l4.9-1.4zM15.5 13l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-x" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-download" viewBox="0 0 20 20"><path d="M10 3.5v9M6 9l4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <header class="appbar">
+        <div class="brand">
+            <svg class="brand-mark" aria-hidden="true"><use href="#i-gem"/></svg>
+            <span class="wordmark">DBGemmy</span>
+        </div>
+        <p class="tagline">Buat data dummy multi-tabel untuk pengujian, lengkap dengan relasi antartabel.</p>
+        <span id="ai-pill" class="ai-pill" hidden></span>
     </header>
 
-    <main>
-        <section id="ai-assist">
-            <h2>✨ AI Assistant for Data Schemes & Context</h2>
-            <label for="ai-context">Describe your database context (e.g., "online bookstore", "warehouse inventory"):</label><br>
-            <textarea id="ai-context" rows="3" style="width: 90%;" placeholder="This context will help the AI provide schema suggestions and generate more relevant data."></textarea><br>
-            <button type="button" id="suggest-schema-btn">Get Schema Suggestions from AI</button>
-            <p id="ai-status" style="font-style: italic;"></p>
-        </section>
-
-        <section id="table-definitions">
-            <h2>Table Definition</h2>
-            <div id="tables-container">
+    <main class="workspace">
+        <div class="builder">
+            <section class="panel context-panel" aria-labelledby="context-title">
+                <h2 id="context-title">Mulai dari konteks</h2>
+                <p class="hint">Ceritakan database yang Anda butuhkan. AI akan menyarankan tabel, kolom, dan relasinya. Konteks ini juga dipakai saat mengisi kolom bertipe Teks dari AI.</p>
+                <div class="context-row">
+                    <label for="ai-context" class="visually-hidden">Konteks database</label>
+                    <textarea id="ai-context" rows="2" placeholder="Contoh: toko kopi online dengan pelanggan, produk, pesanan, dan detail pesanan"></textarea>
+                    <button type="button" id="suggest-schema-btn" class="btn btn-primary">
+                        <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+                        <span>Sarankan skema</span>
+                    </button>
                 </div>
-            <button type="button" id="add-table-btn">Add New Table</button>
-        </section>
+                <p id="ai-status" class="status-line" role="status"></p>
+            </section>
 
-        <section id="generation-options">
-            <h2>Generate Options</h2>
-            <div>
-                <label for="num-rows">Rows per Table:</label>
-                <input type="number" id="num-rows" value="10" min="1">
-            </div>
-            <div class="format-options" style="margin-top: 10px;"> <label style="font-weight: bold;">Format Output:</label>
-                <label><input type="radio" name="outputFormat" value="csv" checked> CSV</label>
-                <label><input type="radio" name="outputFormat" value="excel"> Excel (.xlsx)</label>
-            </div>
-        </section>
-
-        <section id="actions">
-            <button type="button" id="generate-btn">Generate Data!</button>
-        </section>
-
-        <section id="results">
-            <h2>Result</h2>
-            <div id="download-links">
+            <section class="schema" aria-labelledby="schema-title">
+                <div class="schema-head">
+                    <h2 id="schema-title">Struktur tabel</h2>
+                    <p class="hint">Beri setiap tabel kolom ID otomatis, lalu pakai tipe Relasi di tabel lain untuk merujuknya, misalnya <code>Pelanggan.id</code>.</p>
                 </div>
-        </section>
+                <div id="tables-container" class="entities"></div>
+                <button type="button" id="add-table-btn" class="add-entity">
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    <span>Tambah tabel</span>
+                </button>
+            </section>
+        </div>
+
+        <aside class="rail" aria-label="Relasi dan pembuatan data">
+            <section class="panel map-panel" aria-labelledby="map-title">
+                <h2 id="map-title">Peta relasi</h2>
+                <div id="relation-map" class="relation-map"></div>
+                <p id="map-caption" class="hint"></p>
+                <ul id="map-issues" class="map-issues"></ul>
+            </section>
+
+            <section class="panel run-panel" aria-labelledby="run-title">
+                <h2 id="run-title" class="visually-hidden">Buat data</h2>
+                <div class="field">
+                    <label for="num-rows">Baris per tabel</label>
+                    <input type="number" id="num-rows" value="10" min="1">
+                    <p class="hint" id="rows-note">Dipakai untuk tabel yang jumlah barisnya dikosongkan.</p>
+                </div>
+                <fieldset class="field segmented">
+                    <legend>Format file</legend>
+                    <label><input type="radio" name="outputFormat" value="csv" checked><span>CSV</span></label>
+                    <label><input type="radio" name="outputFormat" value="excel"><span>Excel (.xlsx)</span></label>
+                </fieldset>
+                <button type="button" id="generate-btn" class="btn btn-primary btn-block">Buat data</button>
+            </section>
+        </aside>
     </main>
 
-    <footer>
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+        <div class="results-head">
+            <div>
+                <h2 id="results-title">Hasil</h2>
+                <p id="result-summary" class="result-summary" role="status"></p>
+            </div>
+            <div id="download-all"></div>
+        </div>
+        <div id="result-messages"></div>
+        <div id="preview-container"></div>
+    </section>
+
+    <footer class="site-footer">
         <p>&copy; <span id="current-year"></span> DBGemmy by Javas Alfreda</p>
     </footer>
 
+    <datalist id="fk-ref-options"></datalist>
+
     <template id="table-template">
-        <div class="table-definition">
-            <input type="text" class="table-name" placeholder="Table Name">
-            <button type="button" class="remove-table-btn">Delete This Table</button>
-            <div class="columns-container">
-                </div>
-            <button type="button" class="add-column-btn">Add Column to This Table</button>
-        </div>
+        <article class="entity">
+            <header class="entity-head">
+                <input type="text" class="table-name" placeholder="NamaTabel" aria-label="Nama tabel" autocomplete="off" spellcheck="false">
+                <label class="rows-field">
+                    <input type="number" class="table-rows" min="1" aria-label="Jumlah baris tabel ini">
+                    <span>baris</span>
+                </label>
+                <button type="button" class="icon-btn remove-table-btn" aria-label="Hapus tabel" title="Hapus tabel">
+                    <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+            </header>
+            <div class="col-head" aria-hidden="true">
+                <span></span><span>Nama kolom</span><span>Tipe</span><span>Opsi</span><span></span><span></span>
+            </div>
+            <div class="columns-container"></div>
+            <button type="button" class="add-column-btn">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                <span>Tambah kolom</span>
+            </button>
+        </article>
     </template>
 
     <template id="column-template">
         <div class="column-definition">
-            <input type="text" class="column-name" placeholder="Column Name" style="width:150px;">
-            <select class="column-type" style="width:180px;"> <option value="string">String (Quick Random)</option>
-                <option value="ai_text">Text via AI (Contextual)</option> <option value="integer">Integer</option>
-                <option value="float">Float</option>
-                <option value="date">Date</option>
-                <option value="email">Email (Faker)</option>
-                <option value="fullname">Full Name (Faker)</option>
-                <option value="address">Address (Faker)</option>
-                <option value="uuid">UUID</option>
-                <option value="boolean">Boolean</option>
-                <option value="text">Long Text (Faker)</option>
-                <option value="custom_list">Custom</option>
+            <span class="col-role" aria-hidden="true"><svg class="icon"><use href=""/></svg></span>
+            <input type="text" class="column-name" placeholder="nama_kolom" aria-label="Nama kolom" autocomplete="off" spellcheck="false">
+            <select class="column-type" aria-label="Tipe kolom">
+                <optgroup label="Kunci dan relasi">
+                    <option value="auto_increment">ID otomatis (1, 2, 3…)</option>
+                    <option value="uuid">UUID</option>
+                    <option value="foreign_key">Relasi ke tabel lain</option>
+                </optgroup>
+                <optgroup label="Teks">
+                    <option value="string">Teks acak</option>
+                    <option value="ai_text">Teks dari AI</option>
+                    <option value="fullname">Nama lengkap</option>
+                    <option value="email">Email</option>
+                    <option value="address">Alamat</option>
+                    <option value="text">Paragraf</option>
+                </optgroup>
+                <optgroup label="Angka dan tanggal">
+                    <option value="integer">Bilangan bulat</option>
+                    <option value="float">Desimal</option>
+                    <option value="date">Tanggal</option>
+                    <option value="boolean">Ya/tidak (boolean)</option>
+                </optgroup>
+                <optgroup label="Lainnya">
+                    <option value="custom_list">Pilihan dari daftar</option>
+                </optgroup>
             </select>
-            <input type="text" class="column-options" placeholder="Opsi (cth: min_len=5,max_len=10)" style="width:200px;">
-            <label><input type="checkbox" class="column-unique"> Unique</label>
-            <label><input type="checkbox" class="column-nullable"> Nullable</label>
-            <input type="number" class="column-nullable-chance" min="0" max="100" value="10" title="Persentase Null (%)" style="width:60px; display:none;">
-            <button type="button" class="remove-column-btn">Delete Column</button>
+            <input type="text" class="column-options" aria-label="Opsi kolom" autocomplete="off" spellcheck="false">
+            <div class="col-flags">
+                <label class="flag unique-label"><input type="checkbox" class="column-unique"><span>Unik</span></label>
+                <label class="flag nullable-label"><input type="checkbox" class="column-nullable"><span>Boleh kosong</span></label>
+                <span class="chance-field">
+                    <input type="number" class="column-nullable-chance" min="0" max="100" value="10" aria-label="Persentase baris kosong">
+                    <span aria-hidden="true">%</span>
+                </span>
+            </div>
+            <button type="button" class="icon-btn remove-column-btn" aria-label="Hapus kolom" title="Hapus kolom">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
         </div>
     </template>
 
