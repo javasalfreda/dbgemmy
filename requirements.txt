@@ -1,8 +1,8 @@
-Flask
+Flask>=3.0
 Flask-CORS
 pandas
 gunicorn
 Faker
 python-dotenv
-google-generativeai
+google-genai>=3.7
 openpyxl
