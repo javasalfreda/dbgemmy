@@ -1,0 +1,11 @@
+# Ignore environment variables
+.env
+
+# Hasil generate
+generated_files/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
